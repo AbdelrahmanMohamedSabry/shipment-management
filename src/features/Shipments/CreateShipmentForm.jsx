@@ -5,7 +5,7 @@ import FormRow from "../../components/ui/FormRow";
 import Input from "../../components/ui/Input";
 import Button from "../../components/ui/Button";
 import { useCreateShipment } from "./useCreateShipment";
-import Datalist from "../../components/ui/DataList";
+import Datalist from "../../components/ui/Datalist";
 import { useEditShipment } from "./useEditShipment";
 import { useState } from "react";
 import StyledDatePicker from "../../components/ui/StyledDatePicker";

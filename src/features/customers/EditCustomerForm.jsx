@@ -8,7 +8,9 @@ import { useEditCustomer } from "./useEditCustomer";
 // import Select from "../../components/ui/Select";
 import { useCustomers } from "./useCustomers";
 import toast from "react-hot-toast";
-import Datalist from "../../components/ui/DataList";
+// import Datalist from "../../components/ui/Datalist";
+import Datalist from "../../components/ui/Datalist";
+
 import { useDeleteCustomer } from "./useDeleteCustomer";
 function EditCustomerForm({ onCloseModal }) {
   const [customerName, setCustomerName] = useState("");
