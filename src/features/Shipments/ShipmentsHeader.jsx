@@ -7,7 +7,7 @@ import { useChargeShipment } from "./useChargeShipments";
 import { useEffect, useState } from "react";
 import Select from "../../components/ui/Select";
 import CreateCustomerForm from "../customers/CreateCustomerForm";
-import EditCustomerForm from "../customers/editCustomerForm";
+import EditCustomerForm from "../customers/EditCustomerForm";
 
 const StyledShipmentsHeader = styled.ul`
   display: flex;
