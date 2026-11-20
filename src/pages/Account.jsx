@@ -6,6 +6,8 @@ import Modal from "../components/ui/Modal";
 import Button from "../components/ui/Button";
 import SignupForm from "../features/authentication/SignupForm";
 import styled from "styled-components";
+import { useUser } from "../features/authentication/useUser";
+const ADMIN_EMAIL = "abdosabry@gmail.com";
 const Main = styled.main`
   padding: 4rem;
   background-color: var(--color-grey-50);
@@ -20,20 +22,25 @@ const Container = styled.div`
   flex-direction: column;
 `;
 function Account() {
+  const { user, isLoading } = useUser();
+  const canCreateAccount =
+    !isLoading && user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
   return (
     <Container>
-      <Main>
-        <Modal>
-          <Heading as="h1">انشاء حساب جديد</Heading>
+      {canCreateAccount && (
+        <Main>
+          <Modal>
+            <Heading as="h1">انشاء حساب جديد</Heading>
 
-          <Modal.Open opens="signup-form">
-            <Button> انشاء مستخدم جديد</Button>
-          </Modal.Open>
-          <Modal.Window name="signup-form">
-            <SignupForm />
-          </Modal.Window>
-        </Modal>
-      </Main>
+            <Modal.Open opens="signup-form">
+              <Button> انشاء مستخدم جديد</Button>
+            </Modal.Open>
+            <Modal.Window name="signup-form">
+              <SignupForm />
+            </Modal.Window>
+          </Modal>
+        </Main>
+      )}
       <Main>
         <Row>
           <Heading as="h3"> تحديث بيانات المستخدم</Heading>

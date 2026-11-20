@@ -54,7 +54,7 @@ function SignupForm() {
       </FormRow>
 
       <FormRow
-        label="الباسورد(3 احرف على الاقل)"
+        label="الباسورد(6 احرف على الاقل)"
         error={errors?.password?.message}
       >
         <Input
@@ -64,8 +64,8 @@ function SignupForm() {
           {...register("password", {
             required: "This field is required",
             minLength: {
-              value: 3,
-              message: "الباسورد يحتاج على الاقل 8 احرف",
+              value: 6,
+              message: "الباسورد يحتاج على الاقل 6 احرف",
             },
           })}
         />
