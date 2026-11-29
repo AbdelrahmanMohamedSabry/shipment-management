@@ -130,26 +130,19 @@ html {
 
 body {
   font-family: "cairo","Tahoma",sans-serif;
-  color: var(--color-grey-700);
   width: 100%;
     margin: 0;
     padding: 0;
   transition: color 0.3s, background-color 0.3s;
   min-height: 100vh;
   line-height: 1.2;
-  font-size: 1.6rem;
+  font-size: 1.5rem;
  background-color: var(--color-grey-0);
- color: #111827;
+ color:var(--color-grey-900);
 
 }
 
-input,
-button,
-textarea,
-select {
-  font: inherit;
-  color: inherit;
-}
+/*  */
 
 button {
   cursor: pointer;
@@ -205,45 +198,25 @@ img {
   filter: grayscale(var(--image-grayscale)) opacity(var(--image-opacity));
 }
 
-/*
-FOR DARK MODE
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
 
---color-grey-0: #18212f;
---color-grey-50: #111827;
---color-grey-100: #1f2937;
---color-grey-200: #374151;
---color-grey-300: #4b5563;
---color-grey-400: #6b7280;
---color-grey-500: #9ca3af;
---color-grey-600: #d1d5db;
---color-grey-700: #e5e7eb;
---color-grey-800: #f3f4f6;
---color-grey-900: #f9fafb;
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+ 
+  }
 
---color-blue-100: #075985;
---color-blue-700: #e0f2fe;
---color-green-100: #166534;
---color-green-700: #dcfce7;
---color-yellow-100: #854d0e;
---color-yellow-700: #fef9c3;
---color-silver-100: #374151;
---color-silver-700: #f3f4f6;
---color-indigo-100: #3730a3;
---color-indigo-700: #e0e7ff;
-
---color-red-100: #fee2e2;
---color-red-700: #b91c1c;
---color-red-800: #991b1b;
-
---backdrop-color: rgba(0, 0, 0, 0.3);
-
---shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
---shadow-md: 0px 0.6rem 2.4rem rgba(0, 0, 0, 0.3);
---shadow-lg: 0 2.4rem 3.2rem rgba(0, 0, 0, 0.4);
-
---image-grayscale: 10%;
---image-opacity: 90%;
-*/
+  th, td, div, span {
+    color: #111827 !important;
+        color: #111827 !important;
+ font-size: 1.5rem !important;
+ font-family: sono !important ;
+  }
+}
 .print-area{visibility:hidden}
 @media print {
   /* Hide everything */
@@ -265,7 +238,8 @@ FOR DARK MODE
     width: 100%;
     background: white;
     color: black;
-  
+  margin: 0px;
+  padding: 0px;
   }
 
   /* Hide unnecessary elements inside shipments */
@@ -278,70 +252,16 @@ FOR DARK MODE
     margin: 10mm;
   }
 }
-/* Calendar container */
-.react-datepicker {
-  /* width: 100%; */
-  font-family: inherit;
-  font-size: 1.3rem;
-  border: 1px solid var(--color-grey-200);
-  border-radius: 8px;
-  width: 600px;
-  background-color: var(--color-grey-50);
+
+@media (max-width: 991px) {
+ 
+  th, td, div, span,p {
+     padding: 8px 8px;
+ font-size: 1 !important;
+ font-weight: 300 !important;
+ font-family: sono !important ;
+  }
+  
 }
-
-/* Weekday names */
-.react-datepicker__day-names {
-  display: flex;
-  justify-content: space-around;
-}
-
-/* Each week */
-.react-datepicker__week {
-  display: flex;
-  justify-content: space-around;
-}
-
-
-/* Individual days */
-.react-datepicker__day {
-  width: 2.8rem;
-  line-height: 2.8rem;
-  margin: 0.2rem;
-  text-align: center;
-  border-radius: 50%;
-}
-
-.react-datepicker__day:hover {
-  background-color: var(--color-brand-100);
-}
-
-.react-datepicker__day--selected {
-  background-color: var(--color-brand-600);
-  color: white;
-}
-
-/* Calendar popup positioning */
-.react-datepicker-popper {
-  z-index: 1001;
-}
-/* Next and Previous Month buttons */
-.react-datepicker__navigation {
-
-  border: 1px solid var(--color-grey-300);
-  border-radius: 6px;
-  background-color: var(--color-grey-100);
-  cursor: pointer;
-  margin  :20px ;
-  padding: 10px;
-}
-
-
-/* Hover effect */
-.react-datepicker__navigation:hover {
-  background-color: var(--color-grey-100);
-  border-color: var(--color-grey-600);
-}
-
-
 `;
 export default GlobalStyles;

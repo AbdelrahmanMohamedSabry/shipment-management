@@ -11,9 +11,8 @@ import EditCustomerForm from "../customers/EditCustomerForm";
 
 const StyledShipmentsHeader = styled.ul`
   display: flex;
-  gap: 4rem;
+  gap: 2rem;
   padding: 2rem;
-  background-color: var(--color-grey-0);
 `;
 function ShipmentsHeader({
   setSelectedShipmentsId,
@@ -138,19 +137,19 @@ function ShipmentsHeader({
 
       <Modal>
         <Modal.Open opens="shipment-form">
-          <Button> اضافه شحنة جديده</Button>
+          <Button size="large"> اضافه شحنة جديده</Button>
         </Modal.Open>
         <Modal.Window name="shipment-form">
           <CreateShipmentForm />
         </Modal.Window>
         <Modal.Open opens="creatingCustomer-form">
-          <Button> اضافه عميل جديد</Button>
+          <Button size="large"> اضافه عميل جديد</Button>
         </Modal.Open>
         <Modal.Window name="creatingCustomer-form">
           <CreateCustomerForm />
         </Modal.Window>
         <Modal.Open opens="editingCustomer-form">
-          <Button>تعديل/حذف بيانات عميل </Button>
+          <Button size="large">تعديل/حذف بيانات عميل </Button>
         </Modal.Open>
         <Modal.Window name="editingCustomer-form">
           <EditCustomerForm />

@@ -8,7 +8,8 @@ const StyledInput = styled.input`
   padding: 0.8rem 1.2rem;
   box-shadow: var(--shadow-sm);
   width: 100%;
-  color: var(--color-grey-600);
+  font-size: 1.6rem;
+  color: var(--color-grey-900);
 `;
 const Input = forwardRef(function Input(props, ref) {
   return <StyledInput {...props} ref={ref} />;

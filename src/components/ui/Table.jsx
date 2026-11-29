@@ -3,8 +3,6 @@ import styled from "styled-components";
 // import Empty from "./Empty";
 const StyledTable = styled.div`
   border: 1px solid var(--color-grey-200);
-  font-size: 1.4rem;
-  background-color: var(--color-grey-0);
   border-radius: 7px;
 `;
 
@@ -17,18 +15,13 @@ const CommonRow = styled.div`
 `;
 
 const StyledHeader = styled(CommonRow)`
-  padding: 1.2rem 2.4rem;
-
-  background-color: var(--color-grey-50);
+  padding: 0.6rem 2.4rem;
   border-bottom: 1px solid var(--color-grey-100);
   text-transform: uppercase;
-  letter-spacing: 0.4px;
-  font-weight: 600;
-  color: var(--color-grey-600);
 `;
 
 const StyledRow = styled(CommonRow)`
-  padding: 1.2rem 2.4rem;
+  padding: 0.4rem 2.4rem;
 
   &:not(:last-child) {
     border-bottom: 1px solid var(--color-grey-100);
@@ -37,18 +30,6 @@ const StyledRow = styled(CommonRow)`
 
 const StyledBody = styled.section`
   margin: 0.4rem 0;
-`;
-
-const Footer = styled.footer`
-  background-color: var(--color-grey-50);
-  display: flex;
-  justify-content: center;
-  padding: 1.2rem;
-
-  /* This will hide the footer when it contains no child elements. Possible thanks to the parent selector :has 🎉 */
-  &:not(:has(*)) {
-    display: none;
-  }
 `;
 
 const Empty = styled.p`
@@ -90,5 +71,4 @@ function Body({ data, render }) {
 Table.Header = Header;
 Table.Row = Row;
 Table.Body = Body;
-Table.Footer = Footer;
 export default Table;

@@ -2,7 +2,6 @@ import styled, { css } from "styled-components";
 
 const Row = styled.div`
   display: flex;
-  color: var(--color-grey-600);
 
   ${(props) =>
     props.type === "horizontal" &&

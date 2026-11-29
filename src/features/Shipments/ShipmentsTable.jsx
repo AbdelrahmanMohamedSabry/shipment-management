@@ -14,7 +14,7 @@ function ShipmentsTable({
     );
   }
   return (
-    <Table columns="1fr 2fr 1fr 1fr  1fr 1fr 1fr 1fr 1fr 1fr">
+    <Table columns="1.3fr 1.5fr 2fr 1.3fr .5fr 1fr 1fr 0.5fr 0.5fr 0.5fr">
       <Table.Header>
         <div>ملحوظه</div>
         <div>اسم العميل</div>

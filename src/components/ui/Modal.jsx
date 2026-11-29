@@ -1,6 +1,6 @@
 import { cloneElement, createContext, useContext, useState } from "react";
 import { createPortal } from "react-dom";
-// import { HiXMark } from "react-icons/hi2";
+import { HiXMark } from "react-icons/hi2";
 import styled from "styled-components";
 import { useOutSideClick } from "../../hooks/useOutSideClick";
 
@@ -9,12 +9,24 @@ const StyledModal = styled.div`
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+
+  width: calc(100% - 3.2rem);
+  max-width: 64rem; /* Adjust to your preferred desktop modal width */
+  max-height: 88dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+
   background-color: var(--color-grey-0);
   border-radius: var(--border-radius-lg);
   box-shadow: var(--shadow-lg);
   padding: 3.2rem 4rem;
   transition: all 0.5s;
-  color: var(--color-grey-500);
+  @media (min-width: 640px) {
+    width: auto;
+    max-width: calc(100% - 4.8rem);
+    max-height: 90dvh;
+    padding: 3.2rem 4rem;
+  }
 `;
 
 const Overlay = styled.div`
@@ -36,10 +48,12 @@ const Button = styled.button`
   border-radius: var(--border-radius-sm);
   transform: translateX(0.8rem);
   transition: all 0.2s;
-  position: absolute;
-  top: 1.2rem;
-  right: 1.9rem;
-
+  position: sticky;
+  top: 0rem;
+  float: right;
+  padding: 0.8rem;
+  margin: -2.8rem -0.8rem 0.8rem auto;
+  color: var(--color-grey-900);
   &:hover {
     background-color: var(--color-grey-100);
   }
@@ -47,11 +61,24 @@ const Button = styled.button`
   & svg {
     width: 2.4rem;
     height: 2.4rem;
-    /* Sometimes we need both */
-    /* fill: var(--color-grey-500);
-    stroke: var(--color-grey-500); */
-    color: var(--color-grey-500);
+    display: block;
   }
+  @media (min-width: 640px) {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    margin: 0;
+    padding: 0.8rem;
+
+    & svg {
+      width: 2.4rem;
+      height: 2.4rem;
+    }
+  }
+`;
+const ModalContent = styled.div`
+  min-width: 0;
+  width: 100%;
 `;
 //1- creating context
 const ModalContext = createContext();
@@ -78,6 +105,7 @@ function Open({ children, opens: opensWindowName }) {
   //cloneElement lets you create a new React element using another element as a starting point.
   //const clonedElement = cloneElement(element, props, ...children)
 }
+
 function Window({ children, name }) {
   const { openName, close } = useContext(ModalContext);
   const outSideModalRef = useOutSideClick(close);
@@ -90,10 +118,11 @@ function Window({ children, name }) {
     <Overlay>
       <StyledModal ref={outSideModalRef}>
         <Button onClick={close}>
-          {/* <HiXMark /> */}
-          <span>x</span>
+          <HiXMark />
         </Button>
-        <div>{cloneElement(children, { onCloseModal: close })}</div>
+        <ModalContent>
+          {cloneElement(children, { onCloseModal: close })}
+        </ModalContent>
       </StyledModal>
     </Overlay>,
     document.body,

@@ -14,13 +14,12 @@ export async function getShipments() {
   return data;
 }
 
-export async function createEditShipment(newShipment, id) {
+export async function createEditShipment(newShipmentData, id) {
   let query = await supabase.from("shipments");
   // A) create new cabin
-  if (!id) query = query.insert([newShipment]);
-
+  if (!id) query = query.insert([newShipmentData]);
   // B) Edit a cabin
-  if (id) query = query.update([newShipment]).eq("id", id);
+  if (id) query = query.update(newShipmentData).eq("id", id);
   const { data, error } = await query.select().single(); //  Request the inserted row back.//I expect exactly one row.
 
   if (error) {

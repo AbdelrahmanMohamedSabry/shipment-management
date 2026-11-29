@@ -12,7 +12,7 @@ const StyledSelect = styled.select`
   background-color: var(--color-grey-0);
   font-weight: 500;
   box-shadow: var(--shadow-sm);
-  color: var(--color-grey-600);
+  color: var(--color-grey-900);
 `;
 function Select({ options, value, onChange, ...props }) {
   return (

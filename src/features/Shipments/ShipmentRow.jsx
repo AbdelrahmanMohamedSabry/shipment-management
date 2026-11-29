@@ -5,31 +5,17 @@ import Table from "../../components/ui/Table";
 import ButtonIcon from "../../components/ui/ButtonIcon";
 
 const Shipment = styled.div`
-  font-size: 1.6rem;
-  font-weight: 600;
-  color: var(--color-grey-600);
-  font-family: "Sono";
+  font-size: 1.4rem;
 `;
 
 const Stacked = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
-  color: var(--color-grey-600);
-
-  & span:first-child {
-    font-weight: 500;
+  gap: 0.1rem;
+  font-size: 1.2rem;
+  & > * {
+    color: inherit;
   }
-
-  & span:last-child {
-    color: var(--color-grey-500);
-    font-size: 1.2rem;
-  }
-`;
-
-const Amount = styled.div`
-  font-weight: 500;
-  color: var(--color-grey-500);
 `;
 
 function ShipmentRow({
@@ -62,7 +48,7 @@ function ShipmentRow({
       <Shipment>{parcels}</Shipment>
 
       {/* <Amount>{formatCurrency(pay)}</Amount> */}
-      <Amount>{pay}</Amount>
+      <Shipment>{pay}</Shipment>
       <Shipment>{company}</Shipment>
       <Shipment>{phone}</Shipment>
       <Shipment>{date}</Shipment>

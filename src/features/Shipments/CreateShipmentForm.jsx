@@ -1,3 +1,6 @@
+import DatePicker from "react-multi-date-picker";
+import arabic_ar from "react-date-object/locales/arabic_ar";
+import gregorian from "react-date-object/calendars/gregorian";
 import { useCustomers } from "../customers/useCustomers";
 import Spinner from "../../components/ui/Spinner";
 import Form from "../../components/ui/Form";
@@ -8,8 +11,23 @@ import { useCreateShipment } from "./useCreateShipment";
 import Datalist from "../../components/ui/Datalist";
 import { useEditShipment } from "./useEditShipment";
 import { useState } from "react";
-import StyledDatePicker from "../../components/ui/StyledDatePicker";
-// import DatePicker from "react-datepicker";
+const gregorianArabicLocale = {
+  ...arabic_ar,
+  months: [
+    ["يناير", "يناير"],
+    ["فبراير", "فبراير"],
+    ["مارس", "مارس"],
+    ["أبريل", "أبريل"],
+    ["مايو", "مايو"],
+    ["يونيو", "يونيو"],
+    ["يوليو", "يوليو"],
+    ["أغسطس", "أغسطس"],
+    ["سبتمبر", "سبتمبر"],
+    ["أكتوبر", "أكتوبر"],
+    ["نوفمبر", "نوفمبر"],
+    ["ديسمبر", "ديسمبر"],
+  ],
+};
 function CreateShipmentForm({ shipmentToEdit = {}, onCloseModal }) {
   const {
     id: editId,
@@ -34,9 +52,7 @@ function CreateShipmentForm({ shipmentToEdit = {}, onCloseModal }) {
   const [pay, setPay] = useState(editPay || "");
   const [state, setState] = useState(editState || "");
   const [date, setDate] = useState(new Date() || "");
-
   const { createShipment, isCreating } = useCreateShipment();
-
   const { editShipment, isEditing } = useEditShipment();
   const isEditSession = Boolean(editId);
   if (isLoading || isCreating || isEditing) return <Spinner />;
@@ -186,15 +202,25 @@ function CreateShipmentForm({ shipmentToEdit = {}, onCloseModal }) {
           onChange={(e) => setState(e.target.value)}
         />
       </FormRow>
-
-      <FormRow label="تاريخ الفاتورة">
-        <StyledDatePicker
-          id="date"
-          selected={date}
-          onChange={(date) => setDate(date)}
-          dateFormat="dd/MM/yy"
+      <div>
+        <span>تاريخ الفاتوره</span>
+        <DatePicker
+          value={date}
+          onChange={(val) => setDate(val?.toDate() || null)}
+          calendar={gregorian}
+          locale={gregorianArabicLocale}
+          format="DD/MM/YY"
+          style={{
+            fontSize: "1.5rem",
+            padding: "1.5rem",
+            margin: "1rem 18.5rem",
+            background: "var(--color-grey-0)",
+            color: "var(--color-grey-900)",
+          }}
+          // containerStyle={{ width: "100%" }}
         />
-      </FormRow>
+      </div>
+
       <Button disabled={isCreating}>
         {isCreating ? "جاري الحفظ..." : "إضافة الشحنة"}
       </Button>

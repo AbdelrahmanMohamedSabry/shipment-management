@@ -5,8 +5,16 @@ import toast from "react-hot-toast";
 export function useEditShipment() {
   const queryClient = useQueryClient();
   const { mutate: editShipment, isPending: isEditing } = useMutation({
-    mutationFn: (newShipmentData, id) =>
-      createEditShipment(newShipmentData, id),
+    mutationFn: (variables) => {
+      console.log("Mutation Variables:", variables);
+
+      const { newShipmentData, id } = variables;
+
+      console.log("Extracted Data:", newShipmentData);
+      console.log("Extracted ID:", id);
+
+      return createEditShipment(newShipmentData, id);
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["shipments"] });
       toast.success("تم تعديل الشحنه بنجاح");

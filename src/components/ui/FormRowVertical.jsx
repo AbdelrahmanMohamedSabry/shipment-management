@@ -5,12 +5,9 @@ const StyledFormRow = styled.div`
   flex-direction: column;
   gap: 0.8rem;
   padding: 1.2rem 0;
-  color: var(--color-grey-600);
 `;
 
-const Label = styled.label`
-  font-weight: 500;
-`;
+const Label = styled.label``;
 
 const Error = styled.span`
   font-size: 1.4rem;
