@@ -16,6 +16,12 @@ const ButtonIcon = styled.button`
     height: 2.2rem;
     color: var(--color-brand-500);
   }
+  @media (max-width: 768px) {
+    & svg {
+      width: 1.7rem;
+      height: 1.7rem;
+    }
+  }
 `;
 
 export default ButtonIcon;

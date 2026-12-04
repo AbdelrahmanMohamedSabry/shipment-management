@@ -3,7 +3,6 @@ import Table from "../../components/ui/Table";
 import Modal from "../../components/ui/Modal";
 
 const Shipment = styled.div`
-  font-size: 1.6rem;
   font-weight: 600;
 `;
 

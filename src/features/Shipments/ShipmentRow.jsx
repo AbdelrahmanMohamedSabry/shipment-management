@@ -4,15 +4,12 @@ import Table from "../../components/ui/Table";
 // import { formatCurrency } from "../../utils/helpers";
 import ButtonIcon from "../../components/ui/ButtonIcon";
 
-const Shipment = styled.div`
-  font-size: 1.2rem;
-`;
+const Shipment = styled.div``;
 
 const Stacked = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.1rem;
-  font-size: 1.1rem;
   & > * {
     color: inherit;
   }

@@ -210,9 +210,9 @@ function CreateShipmentForm({ shipmentToEdit = {}, onCloseModal }) {
           locale={gregorianArabicLocale}
           format="DD/MM/YY"
           style={{
-            fontSize: "1.5rem",
+            fontSize: "1.2rem",
             padding: "1.5rem",
-            margin: "1rem 18.5rem",
+            margin: "1rem ",
             background: "var(--color-grey-0)",
             color: "var(--color-grey-900)",
           }}

@@ -26,14 +26,9 @@ const StyledFormRow = styled.div`
   }
 `;
 
-const Label = styled.label`
-  /* font-weight: 500; */
-`;
+const Label = styled.label``;
 
-const Error = styled.span`
-  /* font-size: 1.4rem;
-  color: var(--color-red-700); */
-`;
+const Error = styled.span``;
 function FormRow({ label, error, children }) {
   return (
     <StyledFormRow>
