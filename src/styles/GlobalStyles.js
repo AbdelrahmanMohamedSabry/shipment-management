@@ -257,8 +257,8 @@ img {
  
   th, td, div, span,p {
      padding: 8px 8px;
- font-size: 1 !important;
- font-weight: 300 !important;
+ font-size: 1.1rem !important;
+ font-weight: 400 !important;
  font-family: sono !important ;
   }
   

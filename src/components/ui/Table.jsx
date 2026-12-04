@@ -1,9 +1,18 @@
 import { createContext, useContext } from "react";
 import styled from "styled-components";
-// import Empty from "./Empty";
+// import Empty from "./Empty"
+
+const TableContainer = styled.div`
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+`;
 const StyledTable = styled.div`
   border: 1px solid var(--color-grey-200);
   border-radius: 7px;
+  /* Prevent columns from shrinking on small screens */
+  min-width: 800px;
 `;
 
 const CommonRow = styled.div`
@@ -18,6 +27,7 @@ const StyledHeader = styled(CommonRow)`
   padding: 0.6rem 2.4rem;
   border-bottom: 1px solid var(--color-grey-100);
   text-transform: uppercase;
+  font-size: 1.2rem;
 `;
 
 const StyledRow = styled(CommonRow)`
@@ -29,7 +39,7 @@ const StyledRow = styled(CommonRow)`
 `;
 
 const StyledBody = styled.section`
-  margin: 0.4rem 0;
+  /* margin: 0.4rem 0; */
 `;
 
 const Empty = styled.p`
@@ -42,7 +52,9 @@ const TableContext = createContext();
 function Table({ columns, children }) {
   return (
     <TableContext.Provider value={{ columns }}>
-      <StyledTable role="table">{children}</StyledTable>
+      <TableContainer>
+        <StyledTable role="table">{children}</StyledTable>
+      </TableContainer>
     </TableContext.Provider>
   );
 }

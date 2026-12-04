@@ -5,14 +5,14 @@ import Table from "../../components/ui/Table";
 import ButtonIcon from "../../components/ui/ButtonIcon";
 
 const Shipment = styled.div`
-  font-size: 1.4rem;
+  font-size: 1.2rem;
 `;
 
 const Stacked = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.1rem;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   & > * {
     color: inherit;
   }

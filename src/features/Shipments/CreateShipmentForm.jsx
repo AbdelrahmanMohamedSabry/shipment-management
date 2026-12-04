@@ -68,7 +68,6 @@ function CreateShipmentForm({ shipmentToEdit = {}, onCloseModal }) {
       : "";
     e.preventDefault();
 
-    if (!selectedCustomer) return;
     const shipmentData = {
       customerName,
       mark: isEditSession ? mark : selectedCustomer?.mark || "",

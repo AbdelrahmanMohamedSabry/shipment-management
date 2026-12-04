@@ -20,5 +20,5 @@ const Form = styled.form`
   font-size: 1.6rem;
   font-weight: 500;
 `;
-Form.defaultProps = { type: "modal" };
+Form.defaultProps = { type: "form" };
 export default Form;
