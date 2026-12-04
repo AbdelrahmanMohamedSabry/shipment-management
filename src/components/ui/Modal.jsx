@@ -11,7 +11,7 @@ const StyledModal = styled.div`
   transform: translate(-50%, -50%);
 
   width: calc(100% - 3.2rem);
-  max-width: 64rem; /* Adjust to your preferred desktop modal width */
+  max-width: 100rem; /* Adjust to your preferred desktop modal width */
   max-height: 88dvh;
   overflow-y: auto;
   overflow-x: hidden;
@@ -65,15 +65,10 @@ const Button = styled.button`
   }
   @media (min-width: 640px) {
     position: absolute;
-    top: 1.2rem;
-    right: 1.2rem;
+    top: 0.5rem;
+    right: 0.5rem;
     margin: 0;
     padding: 0.8rem;
-
-    & svg {
-      width: 2.4rem;
-      height: 2.4rem;
-    }
   }
 `;
 const ModalContent = styled.div`

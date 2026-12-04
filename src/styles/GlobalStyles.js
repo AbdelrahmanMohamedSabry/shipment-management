@@ -256,8 +256,8 @@ img {
 @media (max-width: 991px) {
  
   th, td, div, span,p {
-     padding: 8px 8px;
- font-size: 1rem !important;
+     /* padding: 8px 8px; */
+ font-size: 1.1rem !important;
  font-weight: 300 !important;
  font-family: sono !important ;
   }

@@ -18,6 +18,11 @@ const StyledConfirmDelete = styled.div`
     justify-content: flex-end;
     gap: 1.2rem;
   }
+  @media (max-width: 768px) {
+    width: 90%;
+    padding: 0px;
+    gap: 0.8rem;
+  }
 `;
 
 function ConfirmDelete({ resourceName, onConfirm, disabled, onCloseModal }) {
@@ -27,10 +32,7 @@ function ConfirmDelete({ resourceName, onConfirm, disabled, onCloseModal }) {
   return (
     <StyledConfirmDelete>
       <Heading as="h3">شحن البضاعه</Heading>
-      <p>
-        {" "}
-        <span>{resourceName} </span>هل انتا متاكد من شحن تلك الشحنه
-      </p>
+      <Heading as="h4"> {resourceName} هل انتا متاكد من شحن تلك الشحنه</Heading>
       <div>
         <Button
           variation="secondary"

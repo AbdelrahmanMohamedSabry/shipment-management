@@ -68,6 +68,7 @@ function CreateShipmentForm({ shipmentToEdit = {}, onCloseModal }) {
       : "";
     e.preventDefault();
 
+    if (!selectedCustomer) return;
     const shipmentData = {
       customerName,
       mark: isEditSession ? mark : selectedCustomer?.mark || "",
@@ -202,7 +203,7 @@ function CreateShipmentForm({ shipmentToEdit = {}, onCloseModal }) {
         />
       </FormRow>
       <div>
-        <span>تاريخ الفاتوره</span>
+        <label style={{ fontSize: "1.5rem" }}>تاريخ الفاتوره</label>
         <DatePicker
           value={date}
           onChange={(val) => setDate(val?.toDate() || null)}
@@ -210,9 +211,9 @@ function CreateShipmentForm({ shipmentToEdit = {}, onCloseModal }) {
           locale={gregorianArabicLocale}
           format="DD/MM/YY"
           style={{
-            fontSize: "1.2rem",
+            fontSize: "1.5rem",
             padding: "1.5rem",
-            margin: "1rem ",
+            margin: "1rem 12.4rem",
             background: "var(--color-grey-0)",
             color: "var(--color-grey-900)",
           }}

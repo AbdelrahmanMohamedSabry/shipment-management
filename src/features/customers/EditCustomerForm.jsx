@@ -113,6 +113,7 @@ function EditCustomerForm({ onCloseModal }) {
       </Form>
       <FormRow>
         <Button
+          variation="danger"
           onClick={() =>
             deleteCustomer(selectedCustomer.id, {
               onSuccess: () => {
@@ -121,7 +122,6 @@ function EditCustomerForm({ onCloseModal }) {
             })
           }
         >
-          {" "}
           ازالة ذلك العميل
         </Button>
       </FormRow>

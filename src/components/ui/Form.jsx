@@ -15,10 +15,11 @@ const Form = styled.form`
     css`
       width: 60rem;
     `}
-    
+       @media (max-width: 768px) {
+    width: 100%;
+  }
+  font-size: 1.5rem;
   overflow: hidden;
-  font-size: 1.6rem;
-  font-weight: 500;
 `;
-Form.defaultProps = { type: "form" };
+Form.defaultProps = { type: "modal" };
 export default Form;
