@@ -2,12 +2,12 @@ import { useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import supabase from "../../services/supabase";
 
-function useShipmentsRealtime() {
+export function useShipmentsRealtime() {
   const queryClient = useQueryClient();
 
   useEffect(() => {
     const channel = supabase
-      .channel("shipments-changes")
+      .channel("shipments-realtime")
       .on(
         "postgres_changes",
         {
@@ -23,12 +23,12 @@ function useShipmentsRealtime() {
           });
         },
       )
-      .subscribe();
+      .subscribe((status) => {
+        console.log("Realtime status:", status);
+      });
 
     return () => {
       supabase.removeChannel(channel);
     };
   }, [queryClient]);
 }
-
-export default useShipmentsRealtime;
