@@ -7,10 +7,12 @@ const StyledFormRow = styled.div`
   padding: 1.2rem 0;
 `;
 
-const Label = styled.label``;
+const Label = styled.label`
+  font-size: 1.5rem;
+`;
 
 const Error = styled.span`
-  /* font-size: 1.4rem; */
+  font-size: 1.4rem;
   color: var(--color-red-700);
 `;
 

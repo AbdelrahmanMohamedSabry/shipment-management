@@ -55,7 +55,7 @@ const Button = styled.button`
 
   ${(props) => sizes[props.size ?? "medium"]}
   ${(props) => variations[props.variation ?? "primary"]}
-  @media (max-width: 991px) {
+  @media (max-width: 786px) {
     ${sizes.small}
   }
 `;

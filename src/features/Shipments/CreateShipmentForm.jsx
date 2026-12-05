@@ -213,7 +213,7 @@ function CreateShipmentForm({ shipmentToEdit = {}, onCloseModal }) {
           style={{
             fontSize: "1.5rem",
             padding: "1.5rem",
-            margin: "1rem 12.4rem",
+            margin: "1rem 1rem",
             background: "var(--color-grey-0)",
             color: "var(--color-grey-900)",
           }}

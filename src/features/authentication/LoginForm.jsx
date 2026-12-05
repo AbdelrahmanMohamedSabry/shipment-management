@@ -1,10 +1,23 @@
 import { useState } from "react";
-import Button from "../../components/ui/Button";
 import Form from "../../components/ui/Form";
 import Input from "../../components/ui/Input";
 import FormRowVertical from "../../components/ui/FormRowVertical";
 import { useLogin } from "./useLogin";
 import SpinnerMini from "../../components/ui/SpinnerMini";
+import styled from "styled-components";
+const Button = styled.button`
+  border: none;
+  border-radius: var(--border-radius-sm);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-brand-50);
+  background-color: var(--color-brand-600);
+  font-size: 1.6rem;
+  padding: 1.2rem 2.4rem;
+  font-weight: 500;
+  &:hover {
+    background-color: var(--color-brand-700);
+  }
+`;
 function LoginForm() {
   const { login, isLoading } = useLogin();
   const [email, setEmail] = useState("");
@@ -16,7 +29,7 @@ function LoginForm() {
   }
 
   return (
-    <Form onSubmit={handleSubmit}>
+    <Form onSubmit={handleSubmit} type="regular">
       <FormRowVertical label="عنوان البريد">
         <Input
           type="email"
