@@ -5,7 +5,7 @@ import Heading from "../components/ui/Heading";
 const LoginLayout = styled.main`
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 48rem;
+  grid-template-columns: 70%;
   align-content: center;
   justify-content: center;
   gap: 3.2rem;

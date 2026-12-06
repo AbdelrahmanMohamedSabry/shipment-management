@@ -6,6 +6,8 @@ export function useShipmentsRealtime() {
   const queryClient = useQueryClient();
 
   useEffect(() => {
+    console.log("Starting Shipments Realtime...");
+
     const channel = supabase
       .channel("shipments-realtime")
       .on(
@@ -16,15 +18,22 @@ export function useShipmentsRealtime() {
           table: "shipments",
         },
         (payload) => {
-          console.log("Shipment changed:", payload);
+          console.log("========== REALTIME EVENT ==========");
+          console.log("Event:", payload.eventType);
+          console.log("Old:", payload.old);
+          console.log("New:", payload.new);
 
           queryClient.invalidateQueries({
             queryKey: ["shipments"],
           });
         },
       )
-      .subscribe((status) => {
+      .subscribe((status, err) => {
         console.log("Realtime status:", status);
+
+        if (err) {
+          console.error("Realtime error:", err);
+        }
       });
 
     return () => {

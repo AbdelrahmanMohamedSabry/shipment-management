@@ -4,7 +4,10 @@ import Table from "../../components/ui/Table";
 // import { formatCurrency } from "../../utils/helpers";
 import ButtonIcon from "../../components/ui/ButtonIcon";
 
-const Shipment = styled.div``;
+const Shipment = styled.div`
+  /* white-space: normal;
+  overflow-wrap: anywhere; */
+`;
 
 const Stacked = styled.div`
   display: flex;
