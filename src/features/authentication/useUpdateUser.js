@@ -8,7 +8,7 @@ export function useUpdateUser() {
   const { isLoading: isUpdating, mutate: updateUser } = useMutation({
     mutationFn: updataCurrentUser,
     onSuccess: () => {
-      toast.success(" user account successfully updated"); //Shows a notification.
+      toast.success(" تم تحديث كلمة المرور بنجاح"); //Shows a notification.
 
       queryClient.invalidateQueries({ queryKey: ["user"] }); //Marks cached user data as stale.React Query then refetches user.
     },

@@ -3,11 +3,17 @@ import styled from "styled-components";
 import Table from "../../components/ui/Table";
 // import { formatCurrency } from "../../utils/helpers";
 import ButtonIcon from "../../components/ui/ButtonIcon";
-
-const Shipment = styled.div`
-  /* white-space: normal;
-  overflow-wrap: anywhere; */
+const CustomerName = styled.div`
+  ${(props) =>
+    props.$isRepeated &&
+    `
+      background-color: var(   --color-grey-200);
+      padding: 0.3rem 0.5rem;
+      border-radius: 4px;
+      
+    `}
 `;
+const Shipment = styled.div``;
 
 const Stacked = styled.div`
   display: flex;
@@ -34,12 +40,12 @@ function ShipmentRow({
   }, // that step is important because when we call onSelect=handleSelect(customerName)  not handleSelect(shipment.customerName)
   isSelected,
   onSelect,
+  isRepeated,
 }) {
   return (
-    <Table.Row>
+    <Table.Row isSelected={isSelected}>
       <Shipment>{mark}</Shipment>
-
-      <Shipment>{customerName}</Shipment>
+      <CustomerName $isRepeated={isRepeated}>{customerName}</CustomerName>
 
       <Stacked>
         <span>{governorate}</span>

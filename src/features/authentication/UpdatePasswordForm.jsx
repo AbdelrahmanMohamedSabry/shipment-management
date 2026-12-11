@@ -18,7 +18,7 @@ function UpdatePasswordForm() {
   return (
     <Form onSubmit={handleSubmit(onSubmit)}>
       <FormRow
-        label="الباسورد (3 احرف على الاقل)"
+        label="الباسورد (6 احرف على الاقل)"
         error={errors?.password?.message}
       >
         <Input
@@ -29,7 +29,7 @@ function UpdatePasswordForm() {
           {...register("password", {
             required: "This field is required",
             minLength: {
-              value: 3,
+              value: 6,
               message: "الباسورد يحتاج على الاقل الى ثلاثة احرف",
             },
           })}
@@ -50,10 +50,10 @@ function UpdatePasswordForm() {
         />
       </FormRow>
       <FormRow>
-        <Button onClick={reset} type="reset" variation="secondary">
+        <Button disabled onClick={reset} type="reset" variation="secondary">
           الغاء
         </Button>
-        <Button disabled={isUpdating}>تحديث الباسورد</Button>
+        <Button disabled>تحديث الباسورد</Button>
       </FormRow>
     </Form>
   );

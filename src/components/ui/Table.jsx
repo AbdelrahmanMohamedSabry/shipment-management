@@ -31,10 +31,14 @@ const StyledHeader = styled(CommonRow)`
 
 const StyledRow = styled(CommonRow)`
   padding: 0.4rem 2.4rem;
-
   &:not(:last-child) {
     border-bottom: 1px solid var(--color-grey-100);
   }
+  ${(props) =>
+    props.$isSelected &&
+    `
+      background-color: var(--color-grey-100);
+    `}
 `;
 
 const StyledBody = styled.section`
@@ -65,10 +69,10 @@ function Header({ children }) {
     </StyledHeader>
   );
 }
-function Row({ children }) {
+function Row({ children, isSelected }) {
   const { columns } = useContext(TableContext);
   return (
-    <StyledRow role="row" columns={columns}>
+    <StyledRow $isSelected={isSelected} role="row" columns={columns}>
       {children}
     </StyledRow>
   );

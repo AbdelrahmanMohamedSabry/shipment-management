@@ -58,6 +58,7 @@ const Button = styled.button`
   @media (max-width: 786px) {
     ${sizes.small}
   }
+  margin: 0.5rem;
 `;
 
 Button.defaultProps = {

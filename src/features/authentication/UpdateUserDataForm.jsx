@@ -77,11 +77,11 @@ function UpdateUserDataForm() {
           type="reset"
           onClick={handleCancel}
           variation="secondary"
-          disabled={isUpdating}
+          disabled
         >
           إلغاء
         </Button>
-        <Button disabled={isUpdating}>تحديث الحساب</Button>
+        <Button disabled>تحديث الحساب</Button>
       </FormRow>
     </Form>
   );

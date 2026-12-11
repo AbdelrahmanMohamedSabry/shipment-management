@@ -86,10 +86,10 @@ function SignupForm() {
 
       <FormRow>
         {/* type is an HTML attribute! */}
-        <Button variation="secondary" type="reset">
+        <Button variation="secondary" type="reset" disabled>
           إلغاء
         </Button>
-        <Button disabled={isLoading}>انشاء مستخدم جديد</Button>
+        <Button disabled>انشاء مستخدم جديد</Button>
       </FormRow>
     </Form>
   );

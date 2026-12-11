@@ -33,7 +33,7 @@ function Account() {
             <Heading as="h1">انشاء حساب جديد</Heading>
 
             <Modal.Open opens="signup-form">
-              <Button> انشاء مستخدم جديد</Button>
+              <Button size="large">انشاء مستخدم جديد</Button>
             </Modal.Open>
             <Modal.Window name="signup-form">
               <SignupForm />

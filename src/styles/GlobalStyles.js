@@ -136,7 +136,9 @@ body {
   transition: color 0.3s, background-color 0.3s;
   min-height: 100vh;
   line-height: 1.2;
-  font-size: 1.2rem;
+  font-size: 1.3rem;
+        font-weight: 500;
+
  background-color: var(--color-grey-0);
  color:var(--color-grey-900);
 
@@ -213,7 +215,6 @@ img {
   th, td, div, span {
     color: #111827 !important;
         color: #111827 !important;
- font-size: 1.5rem !important;
  font-family: sono !important ;
   }
 }
@@ -249,7 +250,7 @@ img {
 
   @page {
     size: A4 landscape;
-    margin: 10mm;
+    margin: 5mm;
   }
 }
 
@@ -257,8 +258,8 @@ img {
  
   th, td, div, span,p {
      /* padding: 8px 8px; */
- font-size: 1.1rem !important;
- font-weight: 300 !important;
+ font-size: 1.2rem !important;
+ font-weight: 400 !important;
  font-family: sono !important ;
   }
   

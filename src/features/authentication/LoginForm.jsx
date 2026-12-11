@@ -20,8 +20,8 @@ const Button = styled.button`
 `;
 function LoginForm() {
   const { login, isLoading } = useLogin();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email] = useState("abdoSabry@gmail.com");
+  const [password] = useState("300300");
   function handleSubmit(e) {
     e.preventDefault();
     if (!email || !password) return null;
@@ -37,7 +37,6 @@ function LoginForm() {
           // This makes this form better for password managers
           autoComplete="username"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
           disabled={isLoading}
         />
       </FormRowVertical>
@@ -47,7 +46,6 @@ function LoginForm() {
           id="password"
           autoComplete="current-password"
           value={password}
-          onChange={(e) => setPassword(e.target.value)}
           disabled={isLoading}
         />
       </FormRowVertical>
