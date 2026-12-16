@@ -23,7 +23,7 @@ function ProtectedRoute({ children }) {
   if (isLoading)
     return (
       <FullPage>
-        <Spinner />;
+        <Spinner />
       </FullPage>
     );
   //4- if there is user render applayout

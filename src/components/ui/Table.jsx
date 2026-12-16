@@ -9,7 +9,7 @@ const TableContainer = styled.div`
   -webkit-overflow-scrolling: touch;
 `;
 const StyledTable = styled.div`
-  border: 1px solid var(--color-grey-200);
+  border: 0.5px solid var(--color-grey-400);
   border-radius: 7px;
   /* Prevent columns from shrinking on small screens */
   min-width: 800px;
@@ -25,14 +25,14 @@ const CommonRow = styled.div`
 
 const StyledHeader = styled(CommonRow)`
   padding: 0.6rem 2.4rem;
-  border-bottom: 1px solid var(--color-grey-100);
+  border-bottom: 0.5px solid var(--color-grey-400);
   text-transform: uppercase;
 `;
 
 const StyledRow = styled(CommonRow)`
   padding: 0.4rem 2.4rem;
   &:not(:last-child) {
-    border-bottom: 1px solid var(--color-grey-100);
+    border-bottom: 0.5px solid var(--color-grey-400);
   }
   ${(props) =>
     props.$isSelected &&

@@ -11,6 +11,7 @@ const CustomerName = styled.div`
       padding: 0.3rem 0.5rem;
       border-radius: 4px;
       
+      
     `}
 `;
 const Shipment = styled.div``;

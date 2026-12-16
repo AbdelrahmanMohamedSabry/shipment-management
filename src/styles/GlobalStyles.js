@@ -218,6 +218,27 @@ img {
  font-family: sono !important ;
   }
 }
+
+
+@media print {
+  /* Force font size on all printable elements */
+  body .print-area,
+  body .print-area * {
+    font-size: 16px !important;
+    font-family: "Sono", sans-serif !important;
+    color: #111827 !important;
+  }
+
+  body .print-area th,
+  body .print-area td {
+    font-size: 16px !important;
+  }
+
+  body .print-area span,
+  body .print-area div {
+    font-size: 16px !important;
+  }
+}
 .print-area{visibility:hidden}
 @media print {
   /* Hide everything */
